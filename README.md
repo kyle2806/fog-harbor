@@ -1,32 +1,46 @@
-# Porto Neblina 3D (`fog-harbor`)
+# O Último Turno em Porto Neblina
 
-Protótipo/jogo 2D em HTML5 com **Three.js (r128)**, desenvolvido com auxílio do **Claude**, voltado à estética retrô com CRT, neblina e controles touch/mobile.
+Jogo de terror de sobrevivência em **2D visão lateral (side-scroller)** desenvolvido na **Godot Engine 4** com foco em **mobile (Android)**, além de prototipagem jogável em **HTML5** para testes rápidos no navegador.
 
-O projeto ainda está em desenvolvimento e a proposta é que o jogo final seja bem maior do que este protótipo.
+---
 
-Disponível em dois formatos para diferentes formas de jogar:
-* **HTML (`porto-neblina-2d.html`):** versão para rodar direto no navegador (PC ou mobile).
-* **APK:** pacote compilado para instalar e jogar diretamente no celular Android.
+## Premissa
 
-## Atmosfera e Visual
-* **Estética retrô / CRT:** renderização em canvas com `image-rendering: pixelated`, ajuste de contraste/saturação/sépia, scanlines e vinheta (`#crt`).
-* **Feedback de impacto:** flash/vinheta vermelha na tela (`#hit`) ao sofrer dano.
-* **Cutscenes e narrativa:** canvas secundário (`#cs`) para cenas/animações com legendas (`#csl`), botão de pular (`#skip`) e um **Diário** (`#diary`) acessível por overlay (`#ov`).
-* **Áudio:** suporte a som ambiente (ex.: som de mar em `SD.mar`).
+Assumes o papel de **Arthur**, um técnico de manutenção noturno enviado a **Porto Neblina**, um farol e estação meteorológica isolada após o desaparecimento de toda a equipa anterior. Sem armas de fogo, a sobrevivência depende de observação, gestão da lanterna de dínamo, esconderijos em plano de fundo, escuta direcional e leitura do ambiente.
 
-## Mecânicas e Controles
-* **HUD e mensagens:** barra superior de status (`#hud`), avisos centrais (`#msg`) e dicas de contexto/ação (`#act`).
-* **Ações principais (touch):**
-  * **FOGO (`#fire`):** disparar / atacar.
-  * **AGIR (`#use`):** interagir com elementos ou ações contextuais.
-  * **DIÁRIO (`#diary`):** abrir/fechar registros e textos na sobreposição (`#ov`).
-* **Movimentação / toque:** área principal configurada com `touch-action: none` para evitar rolagem/gestos acidentais durante o gameplay, enquanto o overlay (`#ov`) permite rolagem vertical (`pan-y`).
+A estação regista uma frequência anómala vinda de uma fossa oceânica logo abaixo do recife — uma voz que repete frases do quotidiano segundos antes de acontecerem na estação.
 
-## Estrutura do Projeto
-* `porto-neblina-3d.html` — estrutura HTML, estilos da interface/HUD/CRT, carregamento do Three.js via CDN e lógica do jogo embutida (versão de navegador).
-* **Build Android (APK)** — versão empacotada para dispositivos móveis Android.
+---
 
-## Como Jogar
-* **No navegador (HTML):** abra o arquivo `porto-neblina-3d.html` em um navegador moderno (de preferência via servidor local, como `npx serve` ou *Live Server*, para evitar bloqueios de áudio/assets).
-* **No celular (APK):** transfira o arquivo `.apk` para o aparelho Android, permita a instalação de fontes desconhecidas se solicitado e instale o jogo.
-* 
+## Estrutura em 5 Atos
+
+- **Ato I — O Cais e a Sala de Controle:** Chegada sob nevoeiro denso, inspeção do rádio e da sala de controlo, e descoberta da descida exposta pela maré baixa.
+- **Ato II — Alojamentos e Geradores:** Restauração de energia por setores evitando a presença hostil com esconderijos no plano de fundo e controlo de luz/som.
+- **Ato III — O Porão do Cabo:** Túneis industriais húmidos com a mecânica de **memória espacial**, onde regressar pelo mesmo caminho altera portas, luzes e presenças.
+- **Ato IV — A Subida da Torre:** Ascensão vertical pelos lances do farol enquanto o nevoeiro e silhuetas cercam o perímetro.
+- **Ato V — A Escolha do Transmissor:** Dois finais possíveis (*Protocolo de Corte* vs. *Protocolo de Resposta*) com consequências diretas.
+
+---
+
+## Mecânicas Principais
+- **Tablet de Direcionamento:** Permite abrir um mapa esquemático do setor e enviar um pulso/sinal para um ponto selecionado, atraindo ou direcionando a criatura para longe da sua rota com custo/recarga e risco tático.
+
+- **Lanterna de Dínamo:** Feixe dinâmico (`PointLight2D` + `LightOccluder2D` na Godot 4) com bateria limitada e recarga manual por manivela.
+- **Esconderijos em Plano de Fundo:** Portas e cabines permitem recuar para camadas traseiras do cenário e reduzir a deteção.
+- **IA Reativa a Som e Luz:** A ameaça responde a passos, recarga do dínamo, portas e feixe direto da lanterna.
+- **Áudio Atmosférico e Procedural:** Áudio estéreo/direcional e sons procedurais (no protótipo HTML via Web Audio API / na Godot via `AudioStreamPlayer2D`).
+- **Controlos Touch (Mobile) e Teclado:** Pensado para ecrã tátil no telemóvel sem poluir a leitura visual do cenário.
+
+---
+
+## Organização do Projeto
+
+```text
+├── scenes/          # Cenas (.tscn) — Main, Player, Níveis e UI
+├── scripts/         # Lógica em GDScript (movimento, lanterna, IA, atos)
+├── assets/
+│   ├── sprites/     # Personagem (Arthur) e folhas de animação
+│   ├── textures/    # Madeira, concreto, túneis, água, nevoeiro e painéis
+│   └── audio/       # Efeitos sonoros e ambiência
+├── web/             # Protótipo HTML autocontido (index.html)
+└── README.md

@@ -1,6 +1,6 @@
 # O Último Turno em Porto Neblina
 
-Jogo de terror de sobrevivência em **2D visão lateral (side-scroller)** desenvolvido na **Godot Engine 4** com foco em **mobile (Android)**, além de prototipagem jogável em **HTML5** para testes rápidos no navegador.
+Jogo de terror de sobrevivência em **2D visão lateral (side-scroller)**, concebido como um **protótipo/jogo em HTML5 autocontido** jogável diretamente no navegador (desktop e telemóvel touch), com áudio procedural e carregamento dinâmico de sprites e texturas.
 
 ---
 
@@ -23,24 +23,23 @@ A estação regista uma frequência anómala vinda de uma fossa oceânica logo a
 ---
 
 ## Mecânicas Principais
-- **Tablet de Direcionamento:** Permite abrir um mapa esquemático do setor e enviar um pulso/sinal para um ponto selecionado, atraindo ou direcionando a criatura para longe da sua rota com custo/recarga e risco tático.
 
-- **Lanterna de Dínamo:** Feixe dinâmico (`PointLight2D` + `LightOccluder2D` na Godot 4) com bateria limitada e recarga manual por manivela.
+- **Lanterna de Dínamo:** Feixe dinâmico com bateria limitada, oscilação quando fraca e recarga manual por manivela (com custo sonoro/tático).
+- **Tablet de Direcionamento:** Abre um mapa esquemático do setor para enviar um pulso/sinal a um ponto selecionado, atraindo ou direcionando a criatura com recarga/cooldown e risco se estiver demasiado perto.
 - **Esconderijos em Plano de Fundo:** Portas e cabines permitem recuar para camadas traseiras do cenário e reduzir a deteção.
-- **IA Reativa a Som e Luz:** A ameaça responde a passos, recarga do dínamo, portas e feixe direto da lanterna.
-- **Áudio Atmosférico e Procedural:** Áudio estéreo/direcional e sons procedurais (no protótipo HTML via Web Audio API / na Godot via `AudioStreamPlayer2D`).
-- **Controlos Touch (Mobile) e Teclado:** Pensado para ecrã tátil no telemóvel sem poluir a leitura visual do cenário.
+- **Memória Espacial (Ato III):** Regista o trajeto do jogador e reage quando este recua pelo mesmo caminho, alterando luzes, portas ou presenças.
+- **IA Reativa a Som e Luz:** A ameaça responde a passos, recarga do dínamo, pulso do tablet, portas e feixe da lanterna.
+- **Áudio 100% Procedural (Web Audio API):** Sons de passos por tipo de piso, clique da lanterna, dínamo, estática/vozes da frequência, tensão e direção estéreo da entidade sem depender de ficheiros de áudio externos.
+- **Controlos Touch (Mobile) e Teclado:** Botões na tela para telemóvel e atalhos no teclado para testes rápidos no computador.
 
 ---
 
 ## Organização do Projeto
 
 ```text
-├── scenes/          # Cenas (.tscn) — Main, Player, Níveis e UI
-├── scripts/         # Lógica em GDScript (movimento, lanterna, IA, atos)
+├── web/
+│   └── index.html   # Jogo/protótipo HTML5 autocontido (HTML + CSS + JS + Web Audio)
 ├── assets/
-│   ├── sprites/     # Personagem (Arthur) e folhas de animação
-│   ├── textures/    # Madeira, concreto, túneis, água, nevoeiro e painéis
-│   └── audio/       # Efeitos sonoros e ambiência
-├── web/             # Protótipo HTML autocontido (index.html)
+│   ├── sprites/     # Personagem (Arthur) e folhas de animação lateral
+│   └── textures/    # Madeira, concreto, túneis, água, nevoeiro e painéis
 └── README.md

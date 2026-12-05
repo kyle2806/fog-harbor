@@ -1,11 +1,11 @@
 # Porto Neblina 3D (`fog-harbor`)
 
-Protótipo/jogo 3D em HTML5 com **Three.js (r128)**, desenvolvido com auxílio do **Claude**, voltado à estética retrô com CRT, neblina e controles touch/mobile.
+Protótipo/jogo 2D em HTML5 com **Three.js (r128)**, desenvolvido com auxílio do **Claude**, voltado à estética retrô com CRT, neblina e controles touch/mobile.
 
 O projeto ainda está em desenvolvimento e a proposta é que o jogo final seja bem maior do que este protótipo.
 
 Disponível em dois formatos para diferentes formas de jogar:
-* **HTML (`porto-neblina-3d.html`):** versão para rodar direto no navegador (PC ou mobile).
+* **HTML (`porto-neblina-2d.html`):** versão para rodar direto no navegador (PC ou mobile).
 * **APK:** pacote compilado para instalar e jogar diretamente no celular Android.
 
 ## Atmosfera e Visual
